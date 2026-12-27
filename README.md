@@ -19,3 +19,25 @@ Random forest trained on all 100 training engines, RUL capped at 125.
 |---|---|
 | RUL capped at 125 | 12.2 |
 | True RUL | 13.3 |
+
+## How to run (Windows)
+
+1. Download CMAPSSData.zip and put the FD001 files in this folder.
+2. Set up:
+
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+3. Run all cells in `explore.ipynb` to create `model.joblib`.
+4. Start the API: `.venv\Scripts\python -m uvicorn app:app`
+5. Open http://127.0.0.1:8000/docs
+6. Run tests: `.venv\Scripts\python -m pytest`
+
+## Limitations
+
+- Trained on simulated data from FD001 only (one operating condition, one fault type).
+- Predicts from a single cycle of sensor readings.
+- Predictions are capped at 125 cycles.
+- Gives an estimate with no confidence range. Not for real maintenance decisions.

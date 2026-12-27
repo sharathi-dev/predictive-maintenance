@@ -1,4 +1,6 @@
 .venv/
+__pycache__/
 *.txt
 *.zip
+model.joblib
 !requirements.txt
